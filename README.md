@@ -104,6 +104,18 @@ You can also inject your own `LLMClient` (any object with a
 `chat(messages, tools) -> LLMResponse` method) — this is exactly how the test
 suite runs the full agent loop without any network access.
 
+## Demos (no API key required)
+
+Both demos drive the *real* agent, tools, file edits, and `pytest` runs — only
+the LLM is a deterministic scripted stand-in, so they cost nothing and need no
+network:
+
+```bash
+python examples/offline_demo.py            # writes a module + tests, runs pytest
+python examples/offline_selfdebug_demo.py  # writes buggy code, sees the failing
+                                           # test, fixes the bug, re-runs to green
+```
+
 ## Develop
 
 ```bash
